@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Où sont-ils ? L’Univers et le paradoxe de Fermi</title>
+<meta name="claude:search" content="Site interactif en français sur l’immensité de l’Univers et le paradoxe de Fermi. On recule de la Terre à l’Univers observable en faisant défiler la page, on règle l’équation de Drake dans une galaxie simulée, on compare douze hypothèses et on lit un tableau de bord d’indicateurs. Aspect de plaque photographique astronomique, en négatif ou en positif.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Un voyage de la Terre à l’Univers observable, puis la question de Fermi : si l’Univers est si grand, où sont-ils ?">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231c26a8'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23fff' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23ff7a5c'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="saut" href="#paradoxe">Passer le voyage</a>
+<header>
+  <a href="#voyage" class="marque">Où sont-ils ?</a>
+  <nav aria-label="Parties du site"><a href="#paradoxe">Paradoxe</a><a href="#simulateur">Simulateur</a><a href="#hypotheses">Hypothèses</a><a href="#tableau">Tableau de bord</a></nav>
+  <button type="button" id="tirage">Voir en positif</button>
+</header>
+<main>
+
+<section id="voyage" aria-label="Voyage de la Terre à l’Univers observable">
+  <div class="scene">
+    <canvas id="ciel" role="img" aria-label="Carte du ciel qui recule de la Terre jusqu’à l’Univers observable. Chaque étape est décrite dans le texte."></canvas>
+    <div class="etapes">
+      <article class="etape visible" data-nom="Terre"><h1>L’Univers est immense. Pourquoi <span class="uni">semble-t-il</span> vide&nbsp;?</h1><p>Voici la Terre, 12&nbsp;742&nbsp;km de diamètre. Faites défiler pour reculer jusqu’au bord de ce que l’on peut voir.</p><button type="button" data-reculer>Commencer à reculer</button></article>
+      <article class="etape" data-nom="Lune"><h2>La Lune</h2><p>À 384&nbsp;400&nbsp;km, la lumière l’atteint en 1,3&nbsp;seconde. Aucun humain n’est jamais allé beaucoup plus loin.</p></article>
+      <article class="etape" data-nom="Soleil"><h2>Le Soleil</h2><p>Sa lumière met 8&nbsp;minutes et 20&nbsp;secondes à nous parvenir. S’il s’éteignait, vous auriez le temps de finir votre café.</p></article>
+      <article class="etape" data-nom="Planètes"><h2>Le Système solaire</h2><p>Neptune, la dernière planète, est à quatre heures de lumière. La Terre s’est déjà perdue dans le point central.</p></article>
+      <article class="etape" data-nom="Voyager 1"><h2>Voyager&nbsp;1</h2><p>L’objet humain le plus lointain. Parti en 1977, il a atteint un jour-lumière le 18&nbsp;novembre&nbsp;2026. Quarante-neuf ans pour une journée de lumière.</p></article>
+      <article class="etape" data-nom="Le vide"><h2>Rien</h2><p>Ce n’est pas une panne. Autour du Soleil ne flottent que des comètes trop dispersées pour se voir. L’essentiel de l’Univers ressemble à cette image.</p></article>
+      <article class="etape" data-nom="Étoiles proches"><h2>Les étoiles voisines</h2><p>Proxima du Centaure est à 4,24&nbsp;années-lumière. À la vitesse de Voyager&nbsp;1, il faudrait environ 75&nbsp;000&nbsp;ans pour y arriver.</p></article>
+      <article class="etape" data-nom="Bulle radio"><h2>Tout ce que nous avons dit</h2><p>Nos premières émissions de radio ont parcouru une centaine d’années-lumière. Au-delà de cette bulle, personne n’a pu nous entendre.</p></article>
+      <article class="etape" data-nom="Voie lactée"><h2>La Voie lactée</h2><p>100 à 400&nbsp;milliards d’étoiles sur 100&nbsp;000&nbsp;années-lumière. Notre bulle radio tient tout entière dans le point rouge.</p></article>
+      <article class="etape" data-nom="Groupe local"><h2>Le Groupe local</h2><p>La galaxie d’Andromède est à 2,5&nbsp;millions d’années-lumière. Sa lumière d’aujourd’hui est partie avant l’apparition d’Homo sapiens.</p></article>
+      <article class="etape" data-nom="Superamas"><h2>Laniakea</h2><p>Notre superamas s’étend sur 520&nbsp;millions d’années-lumière. Chaque point de cette trame est une galaxie, et la trame est surtout faite de vides.</p></article>
+      <article class="etape" data-nom="Univers"><h2>L’Univers observable</h2><p>93&nbsp;milliards d’années-lumière de diamètre, au moins cent milliards de galaxies. Et, pour l’instant, une seule voix connue.</p></article>
+    </div>
+    <dl class="mesures"><div><dt>Largeur</dt><dd id="largeur">22&nbsp;000&nbsp;km</dd></div><div><dt>Temps pour la lumière</dt><dd id="traversee">0,1&nbsp;seconde</dd></div></dl>
+    <div class="regle" role="group" aria-label="Aller à une étape"><i></i></div>
+  </div>
+</section>
+
+<section id="maquette" class="bande">
+  <h2>Rapetissons le Soleil</h2>
+  <p class="chapo">Les grands nombres ne disent rien à notre cerveau. Remplacez le Soleil par un objet que vous connaissez, et regardez où tombe le reste.</p>
+  <div class="choix" id="objets" role="group" aria-label="Taille du Soleil"><button type="button" data-o="sable">Un grain de sable</button><button type="button" data-o="orange">Une orange</button><button type="button" data-o="ballon">Une montgolfière</button></div>
+  <p class="phrase" id="m-phrase" aria-live="polite"></p>
+  <dl class="maquette"><div><dt>Taille de la Terre</dt><dd id="m-terre"></dd></div><div><dt>Du Soleil à la Terre</dt><dd id="m-soleil"></dd></div><div><dt>Du Soleil à Neptune</dt><dd id="m-neptune"></dd></div><div class="fort"><dt>Du Soleil à Proxima</dt><dd id="m-proxima"></dd></div><div><dt>Largeur de la Voie lactée</dt><dd id="m-galaxie"></dd></div></dl>
+</section>
+
+<section id="paradoxe" class="bande deux">
+  <div>
+    <h2>«&nbsp;Mais où <span class="uni">sont-ils</span> tous&nbsp;?&nbsp;»</h2>
+    <p>En 1950, à Los Alamos, Enrico Fermi déjeune avec des collègues. On parle de soucoupes volantes, puis d’autre chose. Soudain, il pose cette question, et tout le monde comprend de qui il parle.</p>
+    <p>Le raisonnement tient en trois phrases. Les étoiles se comptent par centaines de milliards, et beaucoup sont plus vieilles que le Soleil. Une civilisation, même lente, aurait eu largement le temps de parcourir la galaxie. Pourtant, nous n’en voyons aucune trace.</p>
+    <p>L’immensité explique donc une partie du silence, mais pas tout : la distance est énorme, et le temps disponible l’est plus encore.</p>
+  </div>
+  <figure>
+    <h3>Le temps n’a pas manqué</h3>
+    <div class="barres duree">
+      <div><span>Âge de la Voie lactée</span><span class="val">13&nbsp;milliards d’années</span><b style="width:100%"></b></div>
+      <div><span>Vie sur Terre</span><span class="val">3,7&nbsp;milliards d’années</span><b style="width:28.5%"></b></div>
+      <div class="rouge"><span>Traverser la galaxie à 1&nbsp;% de la vitesse de la lumière</span><span class="val">10&nbsp;millions d’années</span><b style="width:.077%"></b></div>
+      <div class="rouge"><span>Nos émissions de radio</span><span class="val">une centaine d’années</span><b style="width:0"></b></div>
+    </div>
+    <figcaption>Barres à l’échelle. La troisième est à peine visible, la quatrième ne l’est pas : elle mesurerait un cent-millionième de la première. Valeurs arrondies.</figcaption>
+  </figure>
+</section>
+
+<section id="simulateur">
+  <div class="tete"><h2 id="galaxie-titre">Combien <span class="uni">sont-elles</span>&nbsp;?</h2>
+  <p class="chapo">En 1961, Frank Drake a découpé la question en sept facteurs à multiplier. Choisissez un scénario ou réglez-les vous-même : personne ne connaît les quatre derniers.</p>
+  <div class="choix" id="scenarios" role="group" aria-label="Scénarios"></div></div>
+  <div class="vue"><canvas id="galaxie" role="img" aria-label="Voie lactée simulée où chaque point rouge est une civilisation, entourée de la portée de ses signaux"></canvas></div>
+  <div class="resultat"><div aria-live="polite"><h3 id="verdict"></h3><p id="explication"></p></div><p class="petit">Galaxie et positions simulées. Les cercles montrent jusqu’où leurs signaux ont voyagé.<span id="note-points" hidden> Seules 4&nbsp;000 civilisations sont dessinées.</span></p></div>
+  <div id="reglages"></div>
+</section>
+
+<section id="hypotheses" class="bande">
+  <h2>Douze façons d’expliquer le silence</h2>
+  <p class="chapo">Aucune n’est démontrée, et plusieurs peuvent être vraies à la fois. Cinq d’entre elles se rejouent dans le simulateur.</p>
+  <div id="liste-hypotheses"></div>
+</section>
+
+<section id="tableau" class="bande">
+  <h2>Tableau de bord du silence</h2>
+  <p class="chapo">Ce que l’on a mesuré, ce que l’on estime, et ce que l’on attend encore.</p>
+  <div class="cles">
+    <div class="direct"><h3>Voyager&nbsp;1 s’éloigne en ce moment</h3><p class="chiffre"><span id="voy-km"></span> km</p><p>De la Terre, soit <span id="voy-lum"></span> à la vitesse de la lumière. Estimation calculée chaque seconde.</p></div>
+    <div><h3>Signaux confirmés</h3><p class="chiffre">0</p><p>Aucune autre civilisation détectée à ce jour</p></div>
+    <div><h3>Exoplanètes confirmées</h3><p class="chiffre" id="kpi-exo"></p><p id="kpi-exo-date"></p></div>
+    <div><h3>Mondes potentiellement habitables</h3><p class="chiffre" id="kpi-hab"></p><p id="kpi-hab-date"></p></div>
+    <div><h3>Part du ciel radio déjà explorée</h3><p class="chiffre">6&nbsp;×&nbsp;10<sup>−18</sup></p><p>Une petite piscine comparée à tous les océans, estimation de 2018</p></div>
+  </div>
+  <div class="graphes">
+    <figure id="g-entonnoir"><h3>Des milliards d’étoiles, 70 candidates, aucun signal</h3><p>Dans la Voie lactée. Chaque graduation multiplie par mille.</p></figure>
+    <figure id="g-trajets"><h3>La lumière est lente, nos sondes le sont 18&nbsp;000&nbsp;fois plus</h3><p>Temps de trajet depuis la Terre, échelle logarithmique. Durées affichées : la lumière.</p></figure>
+    <figure id="g-methodes"><h3>Trois planètes connues sur quatre ont été trouvées par leur ombre</h3><p>Exoplanètes confirmées par méthode de détection. Le transit repère la planète quand elle passe devant son étoile.</p></figure>
+    <figure id="g-tirages"><h3>Sommes-nous seuls&nbsp;? Le verdict de 100&nbsp;000 tirages</h3><p>En tenant compte de notre ignorance sur chaque facteur, et non d’une valeur unique, la solitude devient plausible.</p>
+      <div class="parts"><div class="univers"><b id="part-univers"></b><span>seuls dans l’Univers observable</span></div><div class="galaxie"><b id="part-galaxie"></b><span>seuls dans la galaxie seulement</span></div><div class="autres"><b id="part-autres"></b><span>pas seuls dans la galaxie</span></div></div>
+      <div id="histo" aria-hidden="true"></div><div class="grad histo"><span style="left:0">≤&nbsp;10<sup>−36</sup></span><span style="left:56%">10<sup>−10</sup></span><span style="left:76%">1</span><span style="left:100%">10<sup>12</sup></span></div>
+      <p class="axe-nom">Nombre de civilisations dans la galaxie</p>
+      <button type="button" id="relancer">Relancer les tirages</button><p class="petit">Simulation d’après la méthode de Sandberg, Drexler et Ord, qui publient 38&nbsp;% et 52&nbsp;% au total pour la galaxie.</p></figure>
+  </div>
+</section>
+</main>
+<footer>
+  <h2>Sources et méthode</h2>
+  <p>Pourquoi un ciel blanc ? Pendant un siècle, les astronomes ont étudié le ciel sur des plaques de verre en négatif, étoiles noires sur fond clair, qu’ils annotaient à l’encre. Le bouton en haut de page développe l’image en positif.</p>
+  <p>Les tailles et distances du voyage sont à l’échelle ; les points et les étoiles sont grossis pour rester visibles. Les étoiles nommées sont placées dans leur direction et à leur distance réelles, mises à plat. Les autres étoiles, les galaxies et la trame cosmique sont des illustrations simulées.</p>
+  <ul id="liste-sources"></ul>
+</footer>
+<div id="bulle" role="status" hidden></div>
+<noscript><p class="bande">Les parties interactives de ce site ont besoin de JavaScript.</p></noscript>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

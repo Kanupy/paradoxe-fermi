@@ -1,0 +1,66 @@
+// Toutes les valeurs chiffrées du site sont ici, avec leur date et leur source.
+// Pour actualiser le tableau de bord, modifiez ce fichier : le reste suit.
+
+export const AL = 9.4607e15;          // une année-lumière, en mètres
+export const UA = 1.495978707e11;     // distance moyenne Terre-Soleil, en mètres
+export const C = 299792458;           // vitesse de la lumière, en m/s
+
+export const SOURCES = {
+  archive: ['NASA Exoplanet Archive, nombre de planètes confirmées et méthodes de détection', 'https://exoplanetarchive.ipac.caltech.edu/docs/counts_detail.html'],
+  hwc: ['Habitable Worlds Catalog, Université de Porto Rico à Arecibo', 'https://phl.upr.edu/hwc'],
+  kepler: ['NASA, 300 millions de planètes potentiellement habitables d’après Kepler', 'https://science.nasa.gov/universe/exoplanets/about-half-of-sun-like-stars-could-host-rocky-potentially-habitable-planets/'],
+  galaxie: ['NASA, taille et nombre d’étoiles de la Voie lactée', 'https://science.nasa.gov/universe/stories/quick-reads/how-big-is-our-galaxy-the-milky-way/'],
+  univers: ['Astronomy, taille et âge de l’Univers observable', 'https://www.astronomy.com/science/how-immense-is-the-universe/'],
+  laniakea: ['Tully et al., 2014, « The Laniakea supercluster of galaxies »', 'https://www.nature.com/articles/nature13674'],
+  voyager: ['Smithsonian, Voyager 1 à un jour-lumière de la Terre, 18 novembre 2026', 'https://www.smithsonianmag.com/blogs/air-space-museum/2026/11/18/nasas-voyager-1-has-reached-1-lightday-from-earth-it-is-the-first-humanmade-object-in-space-to-reach-that-distance/'],
+  seti: ['Wright, Kanodia et Lubar, 2018, « How Much SETI Has Been Done? »', 'https://arxiv.org/abs/1809.07252v3'],
+  sdo: ['Sandberg, Drexler et Ord, 2018, « Dissolving the Fermi Paradox »', 'https://arxiv.org/abs/1806.02404'],
+  fermi: ['Eric Jones, 1985, « Where is everybody? », récit du déjeuner de Los Alamos', 'https://www.osti.gov/biblio/5746675'],
+  drake: ['Équation de Drake et estimations de 1961', 'https://en.wikipedia.org/wiki/Drake_equation'],
+  aurora: ['Carroll-Nellenback et al., 2019, « The Fermi Paradox and the Aurora Effect »', 'https://arxiv.org/abs/1902.04450v2'],
+  grabby: ['Hanson et al., 2021, « If Loud Aliens Explain Human Earliness »', 'https://arxiv.org/abs/2102.01522v3'],
+  oceans: ['Alan Stern, 2017, civilisations sous la glace (SwRI)', 'https://www.swri.org/press-release/swri-researcher-theorizes-worlds-underground-oceans'],
+  estivation: ['Sandberg, Armstrong et Ćirković, 2017, hypothèse de l’estivation', 'https://arxiv.org/abs/1705.03394'],
+};
+
+export const EXOPLANETES = {
+  total: 6488, date: '17 décembre 2026',
+  methodes: [
+    ['Transit', 4803], ['Vitesse radiale', 1207], ['Microlentille gravitationnelle', 296],
+    ['Imagerie directe', 99], ['Autres méthodes', 83],
+  ],
+};
+export const HABITABLES = { total: 70, prudent: 29, date: 'mars 2024' };
+
+// De ce que l'on estime à ce que l'on a vérifié, dans la Voie lactée.
+export const ENTONNOIR = [
+  { nom: 'Étoiles', min: 1e11, max: 4e11, texte: '100 à 400 milliards', etat: 'Estimé' },
+  { nom: 'Planètes rocheuses tempérées autour d’étoiles proches du Soleil', min: 3e8, texte: '300 millions', etat: 'Estimé' },
+  { nom: 'Exoplanètes confirmées', min: 6488, texte: '6 488', etat: 'Observé' },
+  { nom: 'Mondes potentiellement habitables catalogués', min: 70, texte: '70', etat: 'Observé' },
+  { nom: 'Signaux d’une autre civilisation', min: 0, texte: '0', etat: 'Observé' },
+];
+
+// Distances en mètres.
+export const DESTINATIONS = [
+  ['Lune', 3.844e8], ['Soleil', UA], ['Neptune', 30.07 * UA], ['Proxima du Centaure', 4.24 * AL],
+  ['Centre de la Voie lactée', 26000 * AL], ['Galaxie d’Andromède', 2.5e6 * AL],
+];
+export const V_VOYAGER = 60773 / 3.6; // m/s
+
+// Voyager 1 : distance à la Terre estimée à partir du passage à un jour-lumière
+// (18 novembre 2026, 10 h 16 UTC), de sa vitesse et du mouvement de la Terre.
+const T0 = Date.UTC(2026, 10, 18, 10, 16);
+const rad = d => d * Math.PI / 180;
+const DIR = { lon: rad(256), lat: rad(35) };
+function projTerre(t) {
+  const n = (t - Date.UTC(2000, 0, 1, 12)) / 864e5;
+  return Math.cos(rad(280.46 + 0.9856474 * n + 180) - DIR.lon) * Math.cos(DIR.lat) * UA;
+}
+const JOUR_LUMIERE = C * 86400;
+const p0 = projTerre(T0);
+const R0 = p0 + Math.sqrt(p0 * p0 - UA * UA + JOUR_LUMIERE * JOUR_LUMIERE);
+export function distanceVoyager(t = Date.now()) {
+  const r = R0 + V_VOYAGER * (t - T0) / 1000;
+  return Math.sqrt(r * r + UA * UA - 2 * r * projTerre(t));
+}
