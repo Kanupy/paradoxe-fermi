@@ -20,7 +20,7 @@ puis ouvrir http://localhost:8000.
 
 ## Mise en ligne
 
-Chaque modification de la branche `main` est mise en ligne par `.github/workflows/pages.yml`. Dans **Settings**, **Pages**, la source doit être **GitHub Actions**.
+Le site est en ligne sur https://kanupy.github.io/paradoxe-fermi/. GitHub Pages le met à jour à chaque modification de la branche `main`.
 
 ## Actualiser les chiffres
 
