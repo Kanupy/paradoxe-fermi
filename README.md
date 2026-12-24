@@ -8,7 +8,6 @@ Site interactif sur l'immensité de l'Univers et le paradoxe de Fermi.
 - **Le simulateur** : l'équation de Drake appliquée à une galaxie simulée, avec les facteurs connus fixés.
 - **Les hypothèses** : douze explications du silence, avec leurs forces et leurs faiblesses.
 - **Le tableau de bord** : indicateurs sourcés et tirages d'après Sandberg, Drexler et Ord (2018).
-- **Votre avis** : cinq questions qui mènent à l'hypothèse la plus proche de l'intuition du visiteur (`js/avis-regles.js`).
 
 ## Voir le site en local
 

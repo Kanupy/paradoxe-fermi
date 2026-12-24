@@ -32,7 +32,7 @@ nav{display:flex;gap:24px}nav a{color:inherit;text-decoration:none;font-size:15p
 #voyage{height:1150vh;height:1150svh}
 .scene{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .uni{white-space:nowrap}
-#ciel{position:absolute;inset:0;width:100%;height:100%;-webkit-mask-image:linear-gradient(90deg,#0000 30%,#000 44%);mask-image:linear-gradient(90deg,#0000 30%,#000 44%)}
+#ciel{position:absolute;inset:0;width:100%;height:100%}
 .etape{position:absolute;left:max(20px,calc(50vw - 600px));top:44%;translate:0 -50%;width:min(400px,33vw);opacity:0;visibility:hidden;transition:opacity .25s,visibility .25s}
 .etape.visible{opacity:1;visibility:visible}
 .etape h1{font-size:clamp(34px,4.2vw,56px)}
@@ -151,35 +151,20 @@ footer ul{columns:2;column-gap:48px;padding:0;list-style:none;margin-top:28px;fo
 .pas{display:flex;gap:10px}#t-apres{background:var(--encre);color:var(--fond);border-color:var(--encre)}.pas button:disabled{opacity:.3;cursor:default}
 #t-moment{font-size:clamp(22px,2.4vw,30px);font-weight:750;font-stretch:112%;line-height:1.15}#t-reel{color:var(--doux);margin-top:6px}#t-texte{margin-top:6px;max-width:52ch}
 
-/* Votre avis */
-#avis{background:var(--champ);color:#fff}#avis .chapo,#avis .petit{color:#d9dcff}#avis :focus-visible{outline-color:#fff}
-.deux-avis{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:start;margin-top:48px}
-#questions{display:grid;gap:30px}fieldset{border:0;margin:0;padding:0}legend{padding:0;font-size:19px;font-weight:700;line-height:1.3}
-fieldset div{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-fieldset label{position:relative;cursor:pointer}fieldset input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
-fieldset span{display:flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid #ffffffa6;border-radius:22px;font-size:15px;line-height:1.3}
-fieldset label:hover span{border-color:#fff}fieldset :checked+span{background:#fff;color:#1c26a8;border-color:#fff;font-weight:600}fieldset :focus-visible+span{outline:3px solid #fff;outline-offset:3px}
-#avis-panneau{position:sticky;top:88px;border-top:1.5px solid #fff;padding-top:20px;min-height:200px;scroll-margin-top:110px}
-#avis-attente{font-size:clamp(20px,2.2vw,26px);font-weight:600;line-height:1.3}
-#avis-panneau h3{font-size:clamp(30px,3.6vw,44px);font-stretch:115%;font-weight:750;line-height:1.08;margin:4px 0 12px}
-#avis-panneau h4{margin:22px 0 4px;font-size:16px;font-weight:700}#avis-raisons{padding:0;list-style:none;display:grid;gap:6px}#avis-suivantes{margin-top:22px}
-#avis-panneau .choix{margin-top:20px}#avis-panneau .petit{margin-top:24px}
-.lien{border:0;border-radius:0;padding:4px 0;min-height:0;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-.famille details{scroll-margin-top:72px}
-
 @media(max-width:799px){
   .lecture{grid-template-columns:minmax(0,1fr);gap:16px;min-height:290px;align-content:start}.pas button{flex:1}#frise{height:215px}
-  .deux-avis{grid-template-columns:minmax(0,1fr)}#avis-panneau{position:static}.famille details{scroll-margin-top:104px}
   #echelles{flex-wrap:nowrap;overflow-x:auto;margin-inline:-20px;padding:4px 20px;scrollbar-width:none}#echelles button{flex:none}
   html{scroll-padding-top:100px}
   header{flex-wrap:wrap;gap:0 14px;height:96px;padding-top:4px}
   nav{order:3;width:calc(100% + 40px);margin-inline:-20px;padding-inline:20px;gap:18px;overflow-x:auto;scrollbar-width:none}nav a{flex:none;font-size:14px;padding:9px 0}
-  #ciel{-webkit-mask-image:linear-gradient(#000 50%,#0000 60%);mask-image:linear-gradient(#000 50%,#0000 60%)}
   .etape{top:auto;bottom:146px;translate:none;width:auto;right:76px}
   .etape h1{font-size:min(7.4vw,4.2vh,36px)}.etape h2{font-size:28px}.etape p{font-size:16px;line-height:1.45;margin-top:10px}
   .actions{bottom:86px;gap:10px}#reculer{min-width:104px}#passer{font-size:14px}
   .mesures{bottom:20px;display:grid;gap:4px;right:72px}.mesures div{display:flex;justify-content:space-between;gap:12px}.mesures dt{font-size:14px}.mesures dd{font-size:15px;white-space:nowrap}
-  .regle{top:124px;bottom:40px}.regle button span{display:none}
+  .regle{top:158px;bottom:68px;right:36px}.regle button span{display:none}
+  /* Poignée au doigt : le point entre deux flèches assez grandes pour être touchées */
+  #curseur{right:-25px;width:48px;height:112px;margin-top:-56px;border-radius:24px;border:1.5px solid var(--nous);background:var(--fond)}
+  #curseur i{left:15px;top:47px;width:15px;height:15px}#curseur svg{left:13px;right:auto;top:26px;width:20px;height:57px;overflow:visible}#curseur .monter{transform:translateY(-6px)}#curseur .descendre{transform:translateY(6px)}
   .deux,#simulateur{grid-template-columns:minmax(0,1fr)}#simulateur{row-gap:18px}.connu{margin:12px 0}.paris{display:contents}.paris>*{order:1}.paris>p,.paris .choix,#pari{margin:0;min-height:0}.vue{position:static;order:2}#reglages{order:3;margin-top:22px}#galaxie{width:100%}.resultat{min-height:0}.connu ul{grid-template-columns:minmax(0,1fr)}.connu li{display:grid;grid-template-columns:92px minmax(0,1fr);align-items:center;gap:12px}.connu li b{font-size:27px}
   .maquette{grid-template-columns:repeat(2,minmax(0,1fr))}.maquette .fort{grid-column:1/-1;order:-1}.maquette dd{font-size:19px}.maquette .fort dd{font-size:38px}
   .famille{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:48px}
@@ -190,4 +175,5 @@ fieldset label:hover span{border-color:#fff}fieldset :checked+span{background:#f
 @media(max-width:799px) and (max-height:640px){.etape h1{font-size:22px}.etape p{font-size:15px;line-height:1.38}.etape{bottom:134px}.actions{bottom:78px}}
 @keyframes invite{50%{translate:0 7px}}
 .debut .descendre{animation:invite 1s ease-in-out 1s 4}
+@media(max-width:799px){.debut .descendre{animation:none}}
 @media(prefers-reduced-motion:reduce){.debut .descendre{animation:none}.etape{transition:none}}

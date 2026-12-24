@@ -1,7 +1,6 @@
 import { redessiner } from './voyage.js';
 import './hypotheses.js';
 import { redessinerFrise } from './temps.js';
-import './avis.js';
 import './tableau.js';
 import { UA, AL } from './donnees.js';
 import { distance } from './outils.js';

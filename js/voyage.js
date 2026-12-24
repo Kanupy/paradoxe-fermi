@@ -76,7 +76,9 @@ function dessiner(s) {
   const cercle = (x, y, t) => { if (t < 1e5) { g.beginPath(); g.arc(x, y, t, 0, 7); g.stroke(); } };
   const nuage = (pts, cx, cy, R, ap = 1, rot = 0) => {
     const co = Math.cos(rot), si = Math.sin(rot);
-    for (let i = 0; i < pts.length; i += 3) { const a = pts[i] * R, b = pts[i + 1] * R * ap; point(X(cx + a * co - b * si), Y(cy + a * si + b * co), pts[i + 2]); }
+    // Moins de points quand le nuage est petit à l'écran : même aspect, dessin bien plus rapide.
+    const n = Math.min(pts.length, 3 * Math.ceil(Math.max(200, (R * k) ** 2 * 0.33)));
+    for (let i = 0; i < n; i += 3) { const a = pts[i] * R, b = pts[i + 1] * R * ap; point(X(cx + a * co - b * si), Y(cy + a * si + b * co), pts[i + 2]); }
   };
   const alpha = (a, b, cc, d) => lisse(s, a, b) * (1 - lisse(s, cc, d));
   const legende = (x, y, txt, dx, dy, al, teinte = note) => {
@@ -189,7 +191,7 @@ function dessiner(s) {
   const aFond = lisse(s, 25.6, 26.4);
   if (aFond > 0) {
     const R = 46.5e9 * AL * k; g.globalAlpha = aFond; g.fillStyle = encre;
-    for (const [a, b, t] of fond) point(X(0) + (a - 0.5) * 2 * R, Y(0) + (b - 0.5) * 2 * R, t);
+    for (let i = Math.min(fond.length, Math.ceil(Math.max(400, (R) ** 2 * 0.25))) - 1; i >= 0; i--) { const [a, b, t] = fond[i]; point(X(0) + (a - 0.5) * 2 * R, Y(0) + (b - 0.5) * 2 * R, t); }
     g.strokeStyle = note; g.lineWidth = 1.5; cercle(X(0), Y(0), R); g.globalAlpha = 1;
   }
 
@@ -204,6 +206,12 @@ function dessiner(s) {
     legende(X(0), Y(0), 'Nous', etroit ? 24 : 40, 40, lisse(s, 24.5, 24.8), nous);
   }
 
+  // Le dessin s'efface vers le texte (fait ici plutôt qu'en CSS, trop lent sur téléphone).
+  const v = etroit ? g.createLinearGradient(0, h * 0.5, 0, h * 0.6) : g.createLinearGradient(w * 0.44, 0, w * 0.3, 0);
+  v.addColorStop(0, '#0000'); v.addColorStop(1, '#000');
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; if (etroit) g.fillRect(0, h * 0.5, w, h * 0.5); else g.fillRect(0, 0, w * 0.44, h);
+  g.globalCompositeOperation = 'source-over';
+
   largeur.textContent = distance(W); traversee.textContent = duree(W / C);
 }
 
@@ -217,57 +225,78 @@ CRANS.forEach((c, i) => {
 const crans = [...regle.querySelectorAll('button')], curseur = document.getElementById('curseur');
 const course = () => section.offsetHeight - cv.clientHeight;
 const haut = () => section.getBoundingClientRect().top + scrollY;
-function aller(i) { scrollTo({ top: haut() + course() * i / (CRANS.length - 1), behavior: calme() ? 'auto' : 'smooth' }); }
-
-// Boutons communs à toutes les étapes. Des clics rapprochés s'additionnent.
 const FIN = CRANS.length - 1, suite = document.getElementById('maquette');
 const bReculer = document.getElementById('reculer'), bRevenir = document.getElementById('revenir'), bPasser = document.getElementById('passer');
-let cible = null, repos;
-function pas(d) {
-  cible = Math.max(0, Math.min(FIN, (cible ?? actif) + d)); aller(cible);
-  clearTimeout(repos); repos = setTimeout(() => cible = null, 700);
+const proche = s => CRANS.reduce((m, c, i) => Math.abs(c - s) < Math.abs(CRANS[m] - s) ? i : m, 0);
+
+// L'image affichée (vue) rejoint l'échelle demandée (but), une seule fois par rafraîchissement de l'écran.
+// La page, elle, ne défile pas image par image : elle est replacée d'un coup, sans effet visible.
+let vue = CRANS[0], but = CRANS[0], inertie = 0, boucle = 0, avant = 0, actif = -1, prevu = false;
+function montrer(s) {
+  vue = s; dessiner(s);
+  curseur.style.top = (s - CRANS[0]) / (CRANS[FIN] - CRANS[0]) * 100 + '%';
+  const n = proche(s);
+  if (n === actif) return;
+  actif = n;
+  etapes.forEach((e, j) => { e.classList.toggle('visible', j === n); e.inert = j !== n; });
+  crans.forEach((b, j) => b.toggleAttribute('aria-current', j === n));
+  curseur.setAttribute('aria-valuenow', n + 1); curseur.setAttribute('aria-valuetext', etapes[n].dataset.nom);
+  curseur.classList.toggle('debut', n === 0); curseur.classList.toggle('fin', n === FIN);
+  bRevenir.disabled = n === 0; bReculer.textContent = n === FIN ? 'Continuer' : 'Reculer'; bPasser.hidden = n === FIN;
 }
-bReculer.addEventListener('click', () => { if ((cible ?? actif) === FIN) suite.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth' }); else pas(1); });
+function image(t) {
+  const dt = Math.min(50, t - avant); avant = t;
+  const s = vue + (but - vue) * (1 - Math.exp(-dt / inertie));
+  if (Math.abs(but - s) < 0.002) { boucle = 0; montrer(but); return; }
+  montrer(s); boucle = requestAnimationFrame(image);
+}
+function rejoindre(ms) {
+  inertie = calme() ? 0.01 : ms;
+  if (!boucle) { avant = performance.now(); boucle = requestAnimationFrame(image); }
+}
+function aller(i) {
+  but = CRANS[i]; rejoindre(150);
+  scrollTo({ top: haut() + course() * i / FIN, behavior: 'instant' });
+}
+const pas = d => aller(Math.max(0, Math.min(FIN, proche(but) + d)));
+bReculer.addEventListener('click', () => { if (proche(but) === FIN) suite.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth' }); else pas(1); });
 bRevenir.addEventListener('click', () => pas(-1));
 
-// Point orange : on le fait glisser le long de la règle, à la souris, au doigt ou aux flèches du clavier.
-function versEchelle(s) {
-  const i = Math.max(0, CRANS.findLastIndex((c, j) => j < FIN && c <= s)), but = (s - CRANS[i]) / (CRANS[i + 1] - CRANS[i]);
-  let a = 0.14, b = 0.86; for (let n = 0; n < 20; n++) { const m = (a + b) / 2; if (lisse(m, 0.14, 0.86) < but) a = m; else b = m; }
-  scrollTo({ top: haut() + course() * (i + (but <= 0 ? 0 : but >= 1 ? 1 : a)) / FIN, behavior: 'instant' });
-}
-let prise = null;
-curseur.addEventListener('pointerdown', e => { e.preventDefault(); curseur.focus({ preventScroll: true }); curseur.setPointerCapture(e.pointerId); prise = e.clientY - (curseur.getBoundingClientRect().top + curseur.offsetHeight / 2); curseur.classList.add('pris'); });
-curseur.addEventListener('pointermove', e => {
-  if (prise === null) return;
-  const q = regle.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientY - prise - q.top) / q.height));
-  versEchelle(CRANS[0] + f * (CRANS[FIN] - CRANS[0]));
+// Point orange : un toucher sur une flèche avance ou recule d'une étape ; un glissé relâché se cale sur la plus proche.
+let prise = null, depart = 0, glisse = false, cadre;
+curseur.addEventListener('pointerdown', e => {
+  if (e.button) return;
+  e.preventDefault(); if (e.pointerType === 'mouse') curseur.focus({ preventScroll: true }); curseur.setPointerCapture(e.pointerId);
+  const q = curseur.getBoundingClientRect(); cadre = regle.getBoundingClientRect();
+  depart = e.clientY; prise = e.clientY - (q.top + q.height / 2); glisse = false; curseur.classList.add('pris');
 });
-for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) curseur.addEventListener(ev, () => { prise = null; curseur.classList.remove('pris'); });
+curseur.addEventListener('pointermove', e => {
+  if (prise === null || (!glisse && Math.abs(e.clientY - depart) < 6)) return;
+  glisse = true;
+  const f = Math.max(0, Math.min(1, (e.clientY - prise - cadre.top) / cadre.height));
+  but = CRANS[0] + f * (CRANS[FIN] - CRANS[0]); rejoindre(35);
+});
+function lacher(e) {
+  if (prise === null) return;
+  const p = prise, g = glisse; prise = null; glisse = false; curseur.classList.remove('pris');
+  if (g) aller(proche(but)); else if (e.type === 'pointerup' && Math.abs(p) > 7) pas(p > 0 ? 1 : -1);
+}
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) curseur.addEventListener(ev, lacher);
+// Safari sur iPhone : sans cela, la page peut défiler ou se sélectionner sous le doigt.
+for (const ev of ['touchstart', 'touchmove']) curseur.addEventListener(ev, e => e.preventDefault(), { passive: false });
 curseur.addEventListener('keydown', e => {
   const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, Home: -FIN, End: FIN }[e.key];
   if (d) { e.preventDefault(); pas(d); }
 });
 
-let actif = -1, prevu = false, dernier = null;
+// Défilement normal de la page
 function maj(force) {
   prevu = false;
-  const bas = section.getBoundingClientRect().bottom;
-  if (bas < 0 && !force) return;
-  const p = Math.min(1, Math.max(0, (scrollY - haut()) / course())) * (CRANS.length - 1);
-  const i = Math.min(CRANS.length - 2, Math.floor(p)), s = CRANS[i] + (CRANS[i + 1] - CRANS[i]) * lisse(p - i, 0.14, 0.86);
-  if (s === dernier && !force) return;
-  dernier = s; dessiner(s);
-  curseur.style.top = (s - CRANS[0]) / (CRANS.at(-1) - CRANS[0]) * 100 + '%';
-  const n = Math.round(p);
-  if (n !== actif) {
-    actif = n;
-    etapes.forEach((e, j) => { e.classList.toggle('visible', j === n); e.inert = j !== n; });
-    crans.forEach((b, j) => b.toggleAttribute('aria-current', j === n));
-    curseur.setAttribute('aria-valuenow', n + 1); curseur.setAttribute('aria-valuetext', etapes[n].dataset.nom);
-    curseur.classList.toggle('debut', n === 0); curseur.classList.toggle('fin', n === FIN);
-    bRevenir.disabled = n === 0; bReculer.textContent = n === FIN ? 'Continuer' : 'Reculer'; bPasser.hidden = n === FIN;
-  }
+  if (glisse || (section.getBoundingClientRect().bottom < 0 && !force)) return;
+  const p = Math.min(1, Math.max(0, (scrollY - haut()) / course())) * FIN;
+  const i = Math.min(FIN - 1, Math.floor(p)), s = CRANS[i] + (CRANS[i + 1] - CRANS[i]) * lisse(p - i, 0.14, 0.86);
+  but = s;
+  if (!boucle && (force || s !== vue)) montrer(s);
 }
 const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => maj()); } };
 export function redessiner() { lireTeintes(); maj(true); }
