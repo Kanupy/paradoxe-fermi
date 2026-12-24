@@ -18,9 +18,9 @@ python3 -m http.server 8000
 
 puis ouvrir http://localhost:8000.
 
-## Mettre en ligne avec GitHub Pages
+## Mise en ligne
 
-Dans le dépôt : **Settings**, **Pages**, source **Deploy from a branch**, branche **main**, dossier **/ (root)**.
+Chaque modification de la branche `main` est mise en ligne par `.github/workflows/pages.yml`. Dans **Settings**, **Pages**, la source doit être **GitHub Actions**.
 
 ## Actualiser les chiffres
 
