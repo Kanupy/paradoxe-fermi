@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Où sont-ils ? L’Univers et le paradoxe de Fermi</title>
-<meta name="claude:search" content="Site interactif en français sur l’immensité de l’Univers et le paradoxe de Fermi. On recule de la Terre à l’Univers observable en faisant défiler la page, on règle l’équation de Drake dans une galaxie simulée, on compare douze hypothèses et on lit un tableau de bord d’indicateurs. Aspect de plaque photographique astronomique, en négatif ou en positif.">
+<meta name="claude:search" content="Site interactif en français sur l’immensité de l’Univers et le paradoxe de Fermi. On recule de la Terre à l’Univers observable en faisant défiler la page, on parcourt l’histoire du cosmos ramenée à une année, on règle l’équation de Drake dans une galaxie simulée, on compare douze hypothèses, on lit un tableau de bord et on répond à cinq questions pour trouver l’hypothèse la plus proche de son intuition. Aspect de plaque photographique astronomique, en négatif ou en positif.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Un voyage de la Terre à l’Univers observable, puis la question de Fermi : si l’Univers est si grand, où sont-ils ?">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <a class="saut" href="#maquette">Passer le voyage</a>
 <header>
   <a href="#voyage" class="marque">Où sont-ils ?</a>
-  <nav aria-label="Parties du site"><a href="#paradoxe">Paradoxe</a><a href="#simulateur">Simulateur</a><a href="#hypotheses">Hypothèses</a><a href="#tableau">Tableau de bord</a></nav>
+  <nav aria-label="Parties du site"><a href="#paradoxe">Paradoxe</a><a href="#temps">Temps</a><a href="#simulateur">Simulateur</a><a href="#hypotheses">Hypothèses</a><a href="#tableau">Tableau de bord</a><a href="#avis">Votre avis</a></nav>
   <button type="button" id="tirage">Voir en positif</button>
 </header>
 <main>
@@ -70,6 +70,18 @@
   </figure>
 </section>
 
+<section id="temps" class="bande">
+  <h2>Toute l’histoire en une année</h2>
+  <p class="chapo">Ramenons les 13,8&nbsp;milliards d’années de l’Univers à une seule année. Le Big Bang a lieu le 1er&nbsp;janvier à zéro heure, et nous sommes le 31&nbsp;décembre à minuit.</p>
+  <div class="choix" id="echelles" role="group" aria-label="Échelle de la frise"></div>
+  <canvas id="frise" role="slider" tabindex="0" aria-label="Frise du temps, à parcourir en faisant glisser le curseur" aria-valuemin="1" aria-valuemax="12"></canvas>
+  <div class="lecture">
+    <div class="pas"><button type="button" id="t-avant">Précédent</button><button type="button" id="t-apres">Suivant</button></div>
+    <div aria-live="polite"><p id="t-moment"></p><p id="t-reel"></p></div>
+    <div><h3 id="t-nom"></h3><p id="t-texte"></p></div>
+  </div>
+</section>
+
 <section id="simulateur">
   <div class="tete"><h2 id="galaxie-titre">Combien <span class="uni">sont-elles</span>&nbsp;?</h2>
   <p class="chapo">En 1961, l’astronome Frank Drake a transformé la question en multiplication. On part des étoiles qui naissent, on ne garde que celles qui franchissent chaque étape jusqu’à une civilisation qui émet, puis on tient compte du temps pendant lequel elle émet.</p></div>
@@ -111,6 +123,25 @@
       <div id="histo" aria-hidden="true"></div><div class="grad histo"><span style="left:0">≤&nbsp;10<sup>−36</sup></span><span style="left:56%">10<sup>−10</sup></span><span style="left:76%">1</span><span style="left:100%">10<sup>12</sup></span></div>
       <p class="axe-nom">Nombre de civilisations dans la galaxie</p>
       <button type="button" id="relancer">Relancer les tirages</button><p class="petit">Simulation d’après la méthode de Sandberg, Drexler et Ord, qui publient 38&nbsp;% et 52&nbsp;% au total pour la galaxie.</p></figure>
+  </div>
+</section>
+
+<section id="avis" class="bande">
+  <h2>Et vous, qu’en pensez-vous&nbsp;?</h2>
+  <p class="chapo">Cinq questions auxquelles la science n’a pas de réponse. Votre intuition mène à l’une des douze hypothèses.</p>
+  <div class="deux-avis">
+    <div id="questions"></div>
+    <div id="avis-panneau" aria-live="polite">
+      <p id="avis-attente"></p>
+      <div id="avis-resultat" hidden>
+        <p>Votre intuition penche vers</p><h3 id="avis-nom"></h3><p id="avis-idee"></p>
+        <h4>Ce qui vous y mène</h4><ul id="avis-raisons"></ul>
+        <h4>Ce qui pourrait vous faire changer d’avis</h4><p id="avis-doute"></p>
+        <p id="avis-suivantes"></p>
+        <div class="choix"><button type="button" id="avis-essayer">Essayer dans le simulateur</button><button type="button" id="avis-relire">Relire l’hypothèse</button><button type="button" id="avis-refaire">Recommencer</button></div>
+      </div>
+      <p class="petit">Un jeu de réflexion, pas un test scientifique. Vos réponses restent dans votre navigateur.</p>
+    </div>
   </div>
 </section>
 </main>

@@ -1,5 +1,7 @@
 import { redessiner } from './voyage.js';
 import './hypotheses.js';
+import { redessinerFrise } from './temps.js';
+import './avis.js';
 import './tableau.js';
 import { UA, AL } from './donnees.js';
 import { distance } from './outils.js';
@@ -8,7 +10,7 @@ import { distance } from './outils.js';
 const racine = document.documentElement, bouton = document.getElementById('tirage');
 const nuit = matchMedia('(prefers-color-scheme: dark)');
 const sombre = () => (racine.dataset.tirage || racine.dataset.theme || (nuit.matches ? 'dark' : 'light')) === 'dark';
-const etiqueter = () => { bouton.textContent = sombre() ? 'Voir en négatif' : 'Voir en positif'; redessiner(); };
+const etiqueter = () => { bouton.textContent = sombre() ? 'Voir en négatif' : 'Voir en positif'; redessiner(); redessinerFrise(); };
 try { const t = localStorage.getItem('tirage'); if (t) racine.dataset.tirage = t; } catch {}
 bouton.addEventListener('click', () => { const t = sombre() ? 'light' : 'dark'; racine.dataset.tirage = t; try { localStorage.setItem('tirage', t); } catch {} etiqueter(); });
 nuit.addEventListener('change', etiqueter);

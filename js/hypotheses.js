@@ -25,9 +25,14 @@ const FAMILLES = [
   ]],
 ];
 
+// Identifiants, dans l'ordre d'affichage. Ils relient les hypothèses au questionnaire.
+const IDS = ['rare', 'filtre', 'premiers', 'loin', 'breves', 'vagues', 'oceans', 'zoo', 'foret', 'estivation', 'debut', 'signal'];
+export const HYPOTHESES = Object.fromEntries(FAMILLES.flatMap(([, l]) => l).map(([nom, idee, pour, contre, scenario], i) => [IDS[i], { nom, idee, pour, contre, scenario }]));
+
 const hote = document.getElementById('liste-hypotheses');
+let rang = 0;
 hote.innerHTML = FAMILLES.map(([f, l]) => `<section class="famille"><h3>${f}</h3><div>${l.map(([n, idee, pour, contre, s]) => `
-<details><summary>${n}</summary><p>${idee}</p>
+<details id="h-${IDS[rang++]}"><summary>${n}</summary><p>${idee}</p>
 <dl><div><dt>Ce qui la soutient</dt><dd>${pour}</dd></div><div><dt>Ce qui la fragilise</dt><dd>${contre}</dd></div></dl>
 ${s ? `<button type="button" data-scenario="${s}">Essayer ce scénario dans le simulateur</button>` : ''}</details>`).join('')}</div></section>`).join('');
 for (const f of hote.querySelectorAll('.famille')) f.querySelector('details').open = true;
@@ -35,3 +40,8 @@ hote.addEventListener('click', e => {
   const s = e.target.dataset?.scenario; if (!s) return;
   scenario(s); document.getElementById('galaxie-titre').scrollIntoView({ behavior: calme() ? 'auto' : 'smooth' });
 });
+
+export function ouvrir(id) {
+  const d = document.getElementById('h-' + id); d.open = true;
+  d.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth', block: 'start' }); d.querySelector('summary').focus({ preventScroll: true });
+}
