@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-<a class="saut" href="#paradoxe">Passer le voyage</a>
+<a class="saut" href="#maquette">Passer le voyage</a>
 <header>
   <a href="#voyage" class="marque">Où sont-ils ?</a>
   <nav aria-label="Parties du site"><a href="#paradoxe">Paradoxe</a><a href="#simulateur">Simulateur</a><a href="#hypotheses">Hypothèses</a><a href="#tableau">Tableau de bord</a></nav>
@@ -24,7 +24,7 @@
   <div class="scene">
     <canvas id="ciel" role="img" aria-label="Carte du ciel qui recule de la Terre jusqu’à l’Univers observable. Chaque étape est décrite dans le texte."></canvas>
     <div class="etapes">
-      <article class="etape visible" data-nom="Terre"><h1>L’Univers est immense. Pourquoi <span class="uni">semble-t-il</span> vide&nbsp;?</h1><p>Voici la Terre, 12&nbsp;742&nbsp;km de diamètre. Faites défiler pour reculer jusqu’au bord de ce que l’on peut voir.</p><button type="button" data-reculer>Commencer à reculer</button></article>
+      <article class="etape visible" data-nom="Terre"><h1>L’Univers est immense. Pourquoi <span class="uni">semble-t-il</span> vide&nbsp;?</h1><p>Voici la Terre, 12&nbsp;742&nbsp;km de diamètre. Reculez jusqu’au bord de ce que l’on peut voir : faites défiler, appuyez sur le bouton ou tirez le point de la règle.</p></article>
       <article class="etape" data-nom="Lune"><h2>La Lune</h2><p>À 384&nbsp;400&nbsp;km, la lumière l’atteint en 1,3&nbsp;seconde. Aucun humain n’est jamais allé beaucoup plus loin.</p></article>
       <article class="etape" data-nom="Soleil"><h2>Le Soleil</h2><p>Sa lumière met 8&nbsp;minutes et 20&nbsp;secondes à nous parvenir. S’il s’éteignait, vous auriez le temps de finir votre café.</p></article>
       <article class="etape" data-nom="Planètes"><h2>Le Système solaire</h2><p>Neptune, la dernière planète, est à quatre heures de lumière. La Terre s’est déjà perdue dans le point central.</p></article>
@@ -32,22 +32,23 @@
       <article class="etape" data-nom="Le vide"><h2>Rien</h2><p>Ce n’est pas une panne. Autour du Soleil ne flottent que des comètes trop dispersées pour se voir. L’essentiel de l’Univers ressemble à cette image.</p></article>
       <article class="etape" data-nom="Étoiles proches"><h2>Les étoiles voisines</h2><p>Proxima du Centaure est à 4,24&nbsp;années-lumière. À la vitesse de Voyager&nbsp;1, il faudrait environ 75&nbsp;000&nbsp;ans pour y arriver.</p></article>
       <article class="etape" data-nom="Bulle radio"><h2>Tout ce que nous avons dit</h2><p>Nos premières émissions de radio ont parcouru une centaine d’années-lumière. Au-delà de cette bulle, personne n’a pu nous entendre.</p></article>
-      <article class="etape" data-nom="Voie lactée"><h2>La Voie lactée</h2><p>100 à 400&nbsp;milliards d’étoiles sur 100&nbsp;000&nbsp;années-lumière. Notre bulle radio tient tout entière dans le point rouge.</p></article>
+      <article class="etape" data-nom="Voie lactée"><h2>La Voie lactée</h2><p>100 à 400&nbsp;milliards d’étoiles sur 100&nbsp;000&nbsp;années-lumière. Notre bulle radio tient tout entière dans le point marqué «&nbsp;Nous&nbsp;».</p></article>
       <article class="etape" data-nom="Groupe local"><h2>Le Groupe local</h2><p>La galaxie d’Andromède est à 2,5&nbsp;millions d’années-lumière. Sa lumière d’aujourd’hui est partie avant l’apparition d’Homo sapiens.</p></article>
       <article class="etape" data-nom="Superamas"><h2>Laniakea</h2><p>Notre superamas s’étend sur 520&nbsp;millions d’années-lumière. Chaque point de cette trame est une galaxie, et la trame est surtout faite de vides.</p></article>
       <article class="etape" data-nom="Univers"><h2>L’Univers observable</h2><p>93&nbsp;milliards d’années-lumière de diamètre, au moins cent milliards de galaxies. Et, pour l’instant, une seule voix connue.</p></article>
     </div>
+    <div class="actions"><button type="button" id="reculer">Reculer</button><button type="button" id="revenir" aria-label="Revenir à l’étape précédente"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 14V3M3 8l5-5 5 5"/></svg></button><a href="#maquette" id="passer">Passer le voyage</a></div>
     <dl class="mesures"><div><dt>Largeur</dt><dd id="largeur">22&nbsp;000&nbsp;km</dd></div><div><dt>Pour la lumière</dt><dd id="traversee">0,1&nbsp;seconde</dd></div></dl>
-    <div class="regle" role="group" aria-label="Aller à une étape"><i></i></div>
+    <div class="regle" role="group" aria-label="Aller à une étape"><div id="curseur" role="slider" tabindex="0" aria-orientation="vertical" aria-label="Distance de recul, à faire glisser" aria-valuemin="1" aria-valuemax="12"><i></i><svg viewBox="0 0 14 40" width="14" height="40" aria-hidden="true"><path class="monter" d="M7 17V3M2 8l5-5 5 5"/><path class="descendre" d="M7 23v14M2 32l5 5 5-5"/></svg></div></div>
   </div>
 </section>
 
 <section id="maquette" class="bande">
-  <h2>Rapetissons le Soleil</h2>
-  <p class="chapo">Les grands nombres ne disent rien à notre cerveau. Remplacez le Soleil par un objet que vous connaissez, et regardez où tombe le reste.</p>
-  <div class="choix" id="objets" role="group" aria-label="Taille du Soleil"><button type="button" data-o="sable">Un grain de sable</button><button type="button" data-o="orange">Une orange</button><button type="button" data-o="ballon">Une montgolfière</button></div>
+  <h2>Rapetissons la Terre</h2>
+  <p class="chapo">Les grands nombres ne disent rien à notre cerveau. Remplacez la Terre par un objet qui tient dans la main, réduisez tout le reste d’autant, et regardez où tombent les astres.</p>
+  <div class="choix" id="objets" role="group" aria-label="Taille de la Terre"><button type="button" data-o="sable">Un grain de sable</button><button type="button" data-o="bille">Une bille</button><button type="button" data-o="orange">Une orange</button></div>
   <p class="phrase" id="m-phrase" aria-live="polite"></p>
-  <dl class="maquette"><div><dt>Taille de la Terre</dt><dd id="m-terre"></dd></div><div><dt>Du Soleil à la Terre</dt><dd id="m-soleil"></dd></div><div><dt>Du Soleil à Neptune</dt><dd id="m-neptune"></dd></div><div class="fort"><dt>Du Soleil à Proxima</dt><dd id="m-proxima"></dd></div><div><dt>Largeur de la Voie lactée</dt><dd id="m-galaxie"></dd></div></dl>
+  <dl class="maquette"><div><dt>De la Terre à la Lune</dt><dd id="m-lune"></dd></div><div><dt>Taille du Soleil</dt><dd id="m-taille"></dd></div><div><dt>De la Terre au Soleil</dt><dd id="m-soleil"></dd></div><div><dt>Du Soleil à Neptune</dt><dd id="m-neptune"></dd></div><div class="fort"><dt>Du Soleil à Proxima</dt><dd id="m-proxima"></dd></div></dl>
 </section>
 
 <section id="paradoxe" class="bande deux">
@@ -71,11 +72,18 @@
 
 <section id="simulateur">
   <div class="tete"><h2 id="galaxie-titre">Combien <span class="uni">sont-elles</span>&nbsp;?</h2>
-  <p class="chapo">En 1961, Frank Drake a découpé la question en sept facteurs à multiplier. Choisissez un scénario ou réglez-les vous-même : personne ne connaît les quatre derniers.</p>
-  <div class="choix" id="scenarios" role="group" aria-label="Scénarios"></div></div>
-  <div class="vue"><canvas id="galaxie" role="img" aria-label="Voie lactée simulée où chaque point rouge est une civilisation, entourée de la portée de ses signaux"></canvas></div>
-  <div class="resultat"><div aria-live="polite"><h3 id="verdict"></h3><p id="explication"></p></div><p class="petit">Galaxie et positions simulées. Les cercles montrent jusqu’où leurs signaux ont voyagé.<span id="note-points" hidden> Seules 4&nbsp;000 civilisations sont dessinées.</span></p></div>
-  <div id="reglages"></div>
+  <p class="chapo">En 1961, l’astronome Frank Drake a transformé la question en multiplication. On part des étoiles qui naissent, on ne garde que celles qui franchissent chaque étape jusqu’à une civilisation qui émet, puis on tient compte du temps pendant lequel elle émet.</p></div>
+  <div class="connu"><h3>Ce que l’on sait mesurer</h3>
+    <ul><li><b>6</b><span>étoiles naissent chaque année dans la Voie lactée</span></li><li><b>100&nbsp;%</b><span>ou presque ont des planètes, plus d’une en moyenne</span></li><li><b>0,4</b><span>planète rocheuse tempérée par étoile, d’après Kepler</span></li></ul>
+    <p>Soit environ <strong>2,4 nouvelles planètes propices à la vie par an</strong>. Ces trois valeurs sont fixées ici. La troisième reste incertaine : elle a été mesurée autour d’étoiles proches du Soleil, et nous l’étendons aux autres.</p></div>
+  <div class="paris"><h3>Ce que l’on ignore</h3>
+    <p>Quatre facteurs restent inconnus. Chaque scénario est un pari différent sur ces quatre valeurs.</p>
+    <div class="choix" id="scenarios" role="group" aria-label="Scénarios"></div>
+    <p id="pari" aria-live="polite"></p>
+    <div id="reglages"></div></div>
+  <div class="vue"><canvas id="galaxie" role="img" aria-label="Voie lactée simulée où chaque point orange est une civilisation, entourée de la portée de ses signaux"></canvas>
+    <p class="petit">Chaque point orange est une civilisation. Quand elles sont peu nombreuses, un cercle montre jusqu’où leurs signaux ont voyagé. Galaxie et positions simulées.<span id="note-points" hidden> Seules 4&nbsp;000 civilisations sont dessinées.</span></p>
+    <div class="resultat" aria-live="polite"><p id="calcul"></p><h3 id="verdict"></h3><p id="explication"></p></div></div>
 </section>
 
 <section id="hypotheses" class="bande">

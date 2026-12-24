@@ -29,7 +29,7 @@ const hote = document.getElementById('liste-hypotheses');
 hote.innerHTML = FAMILLES.map(([f, l]) => `<section class="famille"><h3>${f}</h3><div>${l.map(([n, idee, pour, contre, s]) => `
 <details><summary>${n}</summary><p>${idee}</p>
 <dl><div><dt>Ce qui la soutient</dt><dd>${pour}</dd></div><div><dt>Ce qui la fragilise</dt><dd>${contre}</dd></div></dl>
-${s ? `<button type="button" data-scenario="${s}">Voir ce scénario dans la galaxie</button>` : ''}</details>`).join('')}</div></section>`).join('');
+${s ? `<button type="button" data-scenario="${s}">Essayer ce scénario dans le simulateur</button>` : ''}</details>`).join('')}</div></section>`).join('');
 for (const f of hote.querySelectorAll('.famille')) f.querySelector('details').open = true;
 hote.addEventListener('click', e => {
   const s = e.target.dataset?.scenario; if (!s) return;

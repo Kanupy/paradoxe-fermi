@@ -3,8 +3,8 @@
 Site interactif sur l'immensité de l'Univers et le paradoxe de Fermi.
 
 - **Le voyage** : recul continu de la Terre à l'Univers observable, au défilement.
-- **La maquette** : le Soleil réduit à un grain de sable, une orange ou une montgolfière.
-- **Le simulateur** : l'équation de Drake appliquée à une galaxie simulée.
+- **La maquette** : la Terre réduite à un grain de sable, une bille ou une orange.
+- **Le simulateur** : l'équation de Drake appliquée à une galaxie simulée, avec les facteurs connus fixés.
 - **Les hypothèses** : douze explications du silence, avec leurs forces et leurs faiblesses.
 - **Le tableau de bord** : indicateurs sourcés et tirages d'après Sandberg, Drexler et Ord (2018).
 

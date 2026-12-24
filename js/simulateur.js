@@ -1,24 +1,25 @@
 import { galaxie, SOLEIL } from './galaxie.js';
 import { grand, hasard, toile, arrondi, nombre } from './outils.js';
 
+// Facteurs mesurés, fixes : étoiles formées par an, part avec planètes, planètes propices par étoile.
+export const CONNU = 6 * 1 * 0.4;
+
+// Facteurs inconnus, réglables. Les bornes sont des puissances de dix.
 const P = [
-  { id: 'r', nom: 'Étoiles qui naissent chaque année', sym: 'R*', min: 0, max: 2, val: 0.3 },
-  { id: 'fp', nom: 'Part des étoiles avec des planètes', sym: 'fp', min: -2, max: 0, val: 0, part: true },
-  { id: 'ne', nom: 'Planètes habitables par système', sym: 'ne', min: -4, max: 0.7, val: -0.7 },
-  { id: 'fl', nom: 'Part où la vie apparaît', sym: 'fl', min: -10, max: 0, val: -1, part: true },
-  { id: 'fi', nom: 'Part où elle devient intelligente', sym: 'fi', min: -8, max: 0, val: -2, part: true },
-  { id: 'fc', nom: 'Part qui émet des signaux', sym: 'fc', min: -3, max: 0, val: -1, part: true },
-  { id: 'l', nom: 'Durée de vie d’une civilisation', sym: 'L', min: 2, max: 9, val: 4, ans: true },
+  { id: 'fl', nom: 'La vie y apparaît', aide: 'Un seul cas connu : la Terre.', min: -10, max: 0, part: true },
+  { id: 'fi', nom: 'Elle devient intelligente', aide: 'Sur Terre, il a fallu près de quatre milliards d’années.', min: -8, max: 0, part: true },
+  { id: 'fc', nom: 'Elle émet des signaux dans l’espace', aide: 'Nous le faisons depuis un siècle environ.', min: -3, max: 0, part: true },
+  { id: 'l', nom: 'Durée pendant laquelle elle émet', aide: 'Une civilisation disparue ne répond plus.', min: 2, max: 9, ans: true },
 ];
 const g10 = Math.log10;
+// [nom, le pari expliqué, valeurs, réglages qui font le scénario]
 export const SCENARIOS = {
-  drake: ['Drake, 1961', { r: 0, fp: g10(0.5), ne: g10(2), fl: 0, fi: 0, fc: -1, l: 4 }],
-  ephemere: ['Civilisations brèves', { r: 0, fp: g10(0.5), ne: g10(2), fl: 0, fi: 0, fc: -1, l: g10(300) }],
-  lointain: ['Voisines lointaines', { r: 0, fp: g10(0.5), ne: g10(2), fl: -1, fi: g10(0.05), fc: -1, l: 4 }],
-  prudent: ['Prudent', { r: g10(2), fp: 0, ne: g10(0.2), fl: -1, fi: -2, fc: -1, l: 4 }],
-  rare: ['Terre rare', { r: g10(2), fp: 0, ne: -4, fl: -3, fi: -2, fc: -1, l: 5 }],
-  filtre: ['Grand Filtre', { r: g10(2), fp: 0, ne: g10(0.2), fl: -9, fi: -1, fc: -1, l: 6 }],
-  bondee: ['Galaxie bondée', { r: g10(2), fp: 0, ne: g10(0.5), fl: 0, fi: 0, fc: 0, l: 6 }],
+  drake: ['Le pari de 1961', 'Drake et ses collègues étaient optimistes : dès qu’une planète s’y prête, la vie apparaît et finit par penser. Une fois sur dix, elle émet, pendant 10 000 ans.', { fl: 0, fi: 0, fc: -1, l: 4 }, ['fl', 'fi']],
+  ephemere: ['Elles s’éteignent vite', 'Même optimisme, mais les civilisations techniques se détruisent ou s’épuisent en 300 ans. Elles sont nombreuses au fil du temps, et presque jamais présentes en même temps.', { fl: 0, fi: 0, fc: -1, l: g10(300) }, ['l']],
+  lointain: ['Voisines lointaines', 'La vie apparaît une fois sur dix et devient rarement intelligente. Il reste quelques civilisations, mais trop éloignées pour se parler de leur vivant.', { fl: -1, fi: g10(0.05), fc: -1, l: 4 }, ['fl', 'fi']],
+  rare: ['Terre rare', 'Les microbes sont courants, mais il faut une chance extraordinaire pour aller plus loin : une planète vivante sur dix millions seulement voit naître l’intelligence.', { fl: g10(0.5), fi: -7, fc: -1, l: 5 }, ['fi']],
+  filtre: ['Grand Filtre', 'Une étape est presque infranchissable. Ici, c’est la toute première : la vie n’apparaît que sur une planète sur un milliard.', { fl: -9, fi: -1, fc: -1, l: 6 }, ['fl']],
+  bondee: ['Galaxie peuplée', 'Tout réussit partout, et les civilisations durent un million d’années. C’est le paradoxe à l’état pur : le ciel devrait bruisser de signaux.', { fl: 0, fi: 0, fc: 0, l: 6 }, ['fc', 'l']],
 };
 
 const cv = document.getElementById('galaxie'), hote = document.getElementById('reglages'), boutons = document.getElementById('scenarios');
@@ -27,14 +28,14 @@ const G = galaxie(7000);
 // Emplacements possibles des civilisations, tirés de la même galaxie mais mélangés.
 const places = galaxie(4000, 99), alea = hasard(12), phase = Float32Array.from({ length: 4000 }, () => alea());
 
-hote.innerHTML = P.map(p => `<label for="p-${p.id}"><span>${p.nom} <small>${p.sym[0]}${p.sym[1] === '*' ? '*' : `<sub>${p.sym.slice(1)}</sub>`}</small></span><output id="o-${p.id}"></output><input type="range" id="p-${p.id}" min="${p.min}" max="${p.max}" step="0.01" value="${p.val}"></label>`).join('');
+hote.innerHTML = P.map(p => `<label for="p-${p.id}"><span>${p.nom}</span><output id="o-${p.id}"></output><small>${p.aide}</small><input type="range" id="p-${p.id}" min="${p.min}" max="${p.max}" step="0.01" value="${p.min}"></label>`).join('');
 boutons.innerHTML = Object.entries(SCENARIOS).map(([k, [n]]) => `<button type="button" id="s-${k}" data-s="${k}">${n}</button>`).join('');
 
 const valeur = p => 10 ** +el('p-' + p.id).value;
 function ecrire(p, v) {
   if (p.ans) return grand(v) + '\u00a0' + (v >= 999500 ? 'd’années' : 'ans');
   if (p.part) return v >= 0.01 ? nombre(arrondi(v * 100), 1) + '\u00a0%' : '1 sur ' + grand(1 / v);
-  return v < 0.01 ? '1 pour ' + grand(1 / v) : nombre(arrondi(v), 2);
+  return nombre(arrondi(v), 2);
 }
 
 // Distance moyenne entre voisins dans un disque de 100 000 al de diamètre et 1 000 al d'épaisseur.
@@ -45,7 +46,7 @@ export function ecart(N) {
 
 function calculer() {
   const v = {}; for (const p of P) { v[p.id] = valeur(p); el('o-' + p.id).textContent = ecrire(p, v[p.id]); el('p-' + p.id).setAttribute('aria-valuetext', ecrire(p, v[p.id])); }
-  const N = v.r * v.fp * v.ne * v.fl * v.fi * v.fc * v.l, L = v.l;
+  const N = CONNU * v.fl * v.fi * v.fc * v.l, L = v.l;
   let titre, texte;
   if (N < 1.5) {
     titre = N < 0.5 ? 'Sans doute personne d’autre' : 'Une seule civilisation à la fois';
@@ -55,10 +56,11 @@ function calculer() {
   } else {
     const d = ecart(N), ar = 2 * d;
     titre = `${grand(N)}${N >= 999500 ? ' de' : ''} civilisations`;
-    texte = `La plus proche voisine serait à environ ${grand(d)} années-lumière. Une question et sa réponse prendraient ${ecrire(P[6], ar)}. `
-      + (ar > L ? `Or une civilisation dure ici ${ecrire(P[6], L)} : chacune s’éteint avant d’avoir reçu une réponse.`
-        : `Une civilisation dure ici ${ecrire(P[6], L)} : elle aurait le temps de dialoguer. Alors pourquoi ce silence ?`);
+    texte = `La plus proche voisine serait à environ ${grand(d)} années-lumière. Une question et sa réponse prendraient ${ecrire(P[3], ar)}. `
+      + (ar > L ? `Or une civilisation dure ici ${ecrire(P[3], L)} : chacune s’éteint avant d’avoir reçu une réponse.`
+        : `Une civilisation dure ici ${ecrire(P[3], L)} : elle aurait le temps de dialoguer. Alors pourquoi ce silence ?`);
   }
+  el('calcul').textContent = `${nombre(CONNU, 1)} planètes par an × ${P.map(p => ecrire(p, v[p.id])).join(' × ')}`;
   el('verdict').textContent = titre; el('explication').textContent = texte;
   dessiner(N, L);
 }
@@ -88,9 +90,13 @@ function dessiner(N, L) {
   el('note-points').hidden = N < 4000;
 }
 
-const marquer = k => { for (const b of boutons.children) b.setAttribute('aria-pressed', b.dataset.s === k); };
+function marquer(k) {
+  for (const b of boutons.children) b.setAttribute('aria-pressed', b.dataset.s === k);
+  for (const p of P) el('p-' + p.id).parentNode.classList.toggle('cle', !!k && SCENARIOS[k][3].includes(p.id));
+  el('pari').textContent = k ? SCENARIOS[k][1] : 'Votre propre scénario. Déplacez un curseur à la fois pour voir lequel pèse le plus.';
+}
 export function scenario(k) {
-  for (const p of P) el('p-' + p.id).value = SCENARIOS[k][1][p.id];
+  for (const p of P) el('p-' + p.id).value = SCENARIOS[k][2][p.id];
   marquer(k); calculer();
 }
 boutons.addEventListener('click', e => { const k = e.target.dataset?.s; if (k) scenario(k); });

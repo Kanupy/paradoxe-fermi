@@ -15,19 +15,19 @@ nuit.addEventListener('change', etiqueter);
 new MutationObserver(etiqueter).observe(racine, { attributes: true, attributeFilter: ['data-theme'] });
 etiqueter();
 
-/* Maquette : le Soleil réduit à un objet familier */
+/* Maquette : la Terre réduite à un objet familier */
 const OBJETS = {
-  sable: [0.001, 'Proxima est à six heures de marche, et il n’y a presque rien en chemin.'],
-  orange: [0.08, 'Posez l’orange à Paris : l’étoile voisine est une autre orange, un peu plus loin qu’Athènes.'],
-  ballon: [20, 'Même ainsi réduite, l’étoile voisine est une fois et demie plus loin que la vraie Lune.'],
+  sable: [0.001, 'Le Soleil devient un pamplemousse à douze mètres. L’étoile voisine, elle, est au Caire si vous êtes à Paris.'],
+  bille: [0.016, 'La Lune est à portée de main. L’étoile voisine, elle, est à plus d’un tour du monde.'],
+  orange: [0.08, 'Le Soleil est haut comme une maison, à presque un kilomètre. L’étoile voisine se trouve aux deux tiers du chemin vers la vraie Lune.'],
 };
 const choix = document.getElementById('objets');
 function reduire(k) {
-  const [taille, phrase] = OBJETS[k], e = taille / 1.3927e9;
-  const v = { terre: 1.2742e7, soleil: UA, neptune: 30.07 * UA, proxima: 4.24 * AL, galaxie: 1e5 * AL };
+  const [taille, phrase] = OBJETS[k], e = taille / 1.2742e7;
+  const v = { lune: 3.844e8, taille: 1.3927e9, soleil: UA, neptune: 30.07 * UA, proxima: 4.24 * AL };
   for (const n in v) document.getElementById('m-' + n).textContent = distance(v[n] * e);
   document.getElementById('m-phrase').textContent = phrase;
   for (const b of choix.children) b.setAttribute('aria-pressed', b.dataset.o === k);
 }
 choix.addEventListener('click', e => { const k = e.target.dataset?.o; if (k) reduire(k); });
-reduire('orange');
+reduire('sable');

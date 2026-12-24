@@ -214,11 +214,40 @@ CRANS.forEach((c, i) => {
   b.innerHTML = '<span></span>'; b.firstChild.textContent = etapes[i].dataset.nom;
   b.addEventListener('click', () => aller(i)); regle.append(b);
 });
-const crans = [...regle.querySelectorAll('button')], curseur = regle.querySelector('i');
+const crans = [...regle.querySelectorAll('button')], curseur = document.getElementById('curseur');
 const course = () => section.offsetHeight - cv.clientHeight;
 const haut = () => section.getBoundingClientRect().top + scrollY;
 function aller(i) { scrollTo({ top: haut() + course() * i / (CRANS.length - 1), behavior: calme() ? 'auto' : 'smooth' }); }
-for (const b of section.querySelectorAll('[data-reculer]')) b.addEventListener('click', () => aller(Math.min(CRANS.length - 1, actif + 1)));
+
+// Boutons communs à toutes les étapes. Des clics rapprochés s'additionnent.
+const FIN = CRANS.length - 1, suite = document.getElementById('maquette');
+const bReculer = document.getElementById('reculer'), bRevenir = document.getElementById('revenir'), bPasser = document.getElementById('passer');
+let cible = null, repos;
+function pas(d) {
+  cible = Math.max(0, Math.min(FIN, (cible ?? actif) + d)); aller(cible);
+  clearTimeout(repos); repos = setTimeout(() => cible = null, 700);
+}
+bReculer.addEventListener('click', () => { if ((cible ?? actif) === FIN) suite.scrollIntoView({ behavior: calme() ? 'auto' : 'smooth' }); else pas(1); });
+bRevenir.addEventListener('click', () => pas(-1));
+
+// Point orange : on le fait glisser le long de la règle, à la souris, au doigt ou aux flèches du clavier.
+function versEchelle(s) {
+  const i = Math.max(0, CRANS.findLastIndex((c, j) => j < FIN && c <= s)), but = (s - CRANS[i]) / (CRANS[i + 1] - CRANS[i]);
+  let a = 0.14, b = 0.86; for (let n = 0; n < 20; n++) { const m = (a + b) / 2; if (lisse(m, 0.14, 0.86) < but) a = m; else b = m; }
+  scrollTo({ top: haut() + course() * (i + (but <= 0 ? 0 : but >= 1 ? 1 : a)) / FIN, behavior: 'instant' });
+}
+let prise = null;
+curseur.addEventListener('pointerdown', e => { e.preventDefault(); curseur.focus({ preventScroll: true }); curseur.setPointerCapture(e.pointerId); prise = e.clientY - (curseur.getBoundingClientRect().top + curseur.offsetHeight / 2); curseur.classList.add('pris'); });
+curseur.addEventListener('pointermove', e => {
+  if (prise === null) return;
+  const q = regle.getBoundingClientRect(), f = Math.max(0, Math.min(1, (e.clientY - prise - q.top) / q.height));
+  versEchelle(CRANS[0] + f * (CRANS[FIN] - CRANS[0]));
+});
+for (const ev of ['pointerup', 'pointercancel', 'lostpointercapture']) curseur.addEventListener(ev, () => { prise = null; curseur.classList.remove('pris'); });
+curseur.addEventListener('keydown', e => {
+  const d = { ArrowDown: 1, ArrowRight: 1, PageDown: 1, ArrowUp: -1, ArrowLeft: -1, PageUp: -1, Home: -FIN, End: FIN }[e.key];
+  if (d) { e.preventDefault(); pas(d); }
+});
 
 let actif = -1, prevu = false, dernier = null;
 function maj(force) {
@@ -235,6 +264,9 @@ function maj(force) {
     actif = n;
     etapes.forEach((e, j) => { e.classList.toggle('visible', j === n); e.inert = j !== n; });
     crans.forEach((b, j) => b.toggleAttribute('aria-current', j === n));
+    curseur.setAttribute('aria-valuenow', n + 1); curseur.setAttribute('aria-valuetext', etapes[n].dataset.nom);
+    curseur.classList.toggle('debut', n === 0); curseur.classList.toggle('fin', n === FIN);
+    bRevenir.disabled = n === 0; bReculer.textContent = n === FIN ? 'Continuer' : 'Reculer'; bPasser.hidden = n === FIN;
   }
 }
 const demander = () => { if (!prevu) { prevu = true; requestAnimationFrame(() => maj()); } };
