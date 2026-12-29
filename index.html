@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Où sont-ils ? L’Univers et le paradoxe de Fermi</title>
-<meta name="claude:search" content="Site interactif en français sur l’immensité de l’Univers et le paradoxe de Fermi. On recule de la Terre à l’Univers observable en faisant défiler la page, on parcourt l’histoire du cosmos ramenée à une année, on règle l’équation de Drake dans une galaxie simulée, on compare douze hypothèses et on lit un tableau de bord d’indicateurs. Aspect de plaque photographique astronomique, en négatif ou en positif.">
+<meta name="claude:search" content="Site interactif en français sur l’immensité de l’Univers et le paradoxe de Fermi. On recule de la Terre à l’Univers observable en faisant défiler la page, on parcourt l’histoire du cosmos ramenée à une année, on règle l’équation de Drake dans une galaxie simulée, on compare douze hypothèses, on simule un échange de messages avec une étoile et on lit un tableau de bord d’indicateurs. Aspect de plaque photographique astronomique, en négatif ou en positif.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Un voyage de la Terre à l’Univers observable, puis la question de Fermi : si l’Univers est si grand, où sont-ils ?">
 <meta name="color-scheme" content="light dark">
@@ -15,7 +15,7 @@
 <a class="saut" href="#maquette">Passer le voyage</a>
 <header>
   <a href="#voyage" class="marque">Où sont-ils ?</a>
-  <nav aria-label="Parties du site"><a href="#paradoxe">Paradoxe</a><a href="#temps">Temps</a><a href="#simulateur">Simulateur</a><a href="#hypotheses">Hypothèses</a><a href="#tableau">Tableau de bord</a></nav>
+  <nav aria-label="Parties du site"><a href="#paradoxe">Paradoxe</a><a href="#temps">Temps</a><a href="#simulateur">Simulateur</a><a href="#hypotheses">Hypothèses</a><a href="#signal">Signal</a><a href="#tableau">Tableau de bord</a></nav>
   <button type="button" id="tirage">Voir en positif</button>
 </header>
 <main>
@@ -25,9 +25,9 @@
     <canvas id="ciel" role="img" aria-label="Carte du ciel qui recule de la Terre jusqu’à l’Univers observable. Chaque étape est décrite dans le texte."></canvas>
     <div class="etapes">
       <article class="etape visible" data-nom="Terre"><h1>L’Univers est immense. Pourquoi <span class="uni">semble-t-il</span> vide&nbsp;?</h1><p>Voici la Terre, 12&nbsp;742&nbsp;km de diamètre. Reculez jusqu’au bord de ce que l’on peut voir : faites défiler, appuyez sur le bouton ou tirez le point de la règle.</p></article>
-      <article class="etape" data-nom="Lune"><h2>La Lune</h2><p>À 384&nbsp;400&nbsp;km, la lumière l’atteint en 1,3&nbsp;seconde. Aucun humain n’est jamais allé beaucoup plus loin.</p></article>
-      <article class="etape" data-nom="Soleil"><h2>Le Soleil</h2><p>Sa lumière met 8&nbsp;minutes et 20&nbsp;secondes à nous parvenir. S’il s’éteignait, vous auriez le temps de finir votre café.</p></article>
-      <article class="etape" data-nom="Planètes"><h2>Le Système solaire</h2><p>Neptune, la dernière planète, est à quatre heures de lumière. La Terre s’est déjà perdue dans le point central.</p></article>
+      <article class="etape" data-nom="Lune"><h2>La Lune</h2><p>À 384&nbsp;400&nbsp;km, la lumière l’atteint en 1,3&nbsp;seconde. Aucun humain n’est jamais allé beaucoup plus loin.</p><div class="eclair"><button type="button">Envoyer un éclair</button><p>En temps réel</p></div></article>
+      <article class="etape" data-nom="Soleil"><h2>Le Soleil</h2><p>Sa lumière met 8&nbsp;minutes et 20&nbsp;secondes à nous parvenir. S’il s’éteignait, vous auriez le temps de finir votre café.</p><div class="eclair"><button type="button">Envoyer un éclair</button><p>En temps réel</p></div></article>
+      <article class="etape" data-nom="Planètes"><h2>Le Système solaire</h2><p>Neptune est à quatre heures de lumière. La Terre se confond presque avec le Soleil : c’est le point «&nbsp;Nous&nbsp;».</p></article>
       <article class="etape" data-nom="Voyager 1"><h2>Voyager&nbsp;1</h2><p>L’objet humain le plus lointain. Parti en 1977, il a atteint un jour-lumière le 18&nbsp;novembre&nbsp;2026. Quarante-neuf ans pour une journée de lumière.</p></article>
       <article class="etape" data-nom="Le vide"><h2>Rien</h2><p>Ce n’est pas une panne. Autour du Soleil ne flottent que des comètes trop dispersées pour se voir. L’essentiel de l’Univers ressemble à cette image.</p></article>
       <article class="etape" data-nom="Étoiles proches"><h2>Les étoiles voisines</h2><p>Proxima du Centaure est à 4,24&nbsp;années-lumière. À la vitesse de Voyager&nbsp;1, il faudrait environ 75&nbsp;000&nbsp;ans pour y arriver.</p></article>
@@ -102,6 +102,16 @@
   <h2>Douze façons d’expliquer le silence</h2>
   <p class="chapo">Aucune n’est démontrée, et plusieurs peuvent être vraies à la fois. Cinq d’entre elles se rejouent dans le simulateur.</p>
   <div id="liste-hypotheses"></div>
+</section>
+
+<section id="signal" class="bande">
+  <div class="tete"><h2>Et si on captait un signal&nbsp;?</h2>
+  <p class="chapo">Un message d’une autre civilisation arrive aujourd’hui. Choisissez d’où il vient, puis répondez : combien de temps faudrait-il attendre&nbsp;?</p>
+  <div class="choix" id="etoiles" role="group" aria-label="Origine du signal"></div></div>
+  <div><p id="s-distance"></p><canvas id="echange" role="img" aria-label="Allers-retours des messages entre la Terre et l’étoile choisie, comparés à une vie humaine. Le résultat est décrit dans le texte."></canvas></div>
+  <div class="suite"><div aria-live="polite"><h3 id="s-titre"></h3><p id="s-texte"></p></div>
+    <button type="button" id="envoyer">Envoyer notre réponse</button>
+    <p class="petit">En réalité, il faudrait patienter encore. Le protocole international révisé en 2026 demande de n’envoyer aucune réponse avant une large consultation, menée notamment par les Nations unies.</p></div>
 </section>
 
 <section id="tableau" class="bande">

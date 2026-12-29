@@ -24,6 +24,10 @@ export const SOURCES = {
   etoiles: ['Astronomy, nombre d’étoiles formées chaque année dans la Voie lactée', 'https://www.astronomy.com/?p=113704'],
   planetes: ['ESO, 2012, plus d’une planète par étoile en moyenne', 'https://eso.org/public/news/eso1204/'],
   occurrence: ['Bryson et al., 2021, fréquence des planètes rocheuses tempérées (0,37 à 0,60)', 'https://arxiv.org/abs/2010.14812'],
+  trappist: ['NASA, TRAPPIST-1 et ses sept planètes rocheuses', 'https://science.nasa.gov/exoplanets/trappist1'],
+  k218: ['NASA, l’atmosphère de K2-18 b vue par le télescope Webb', 'https://science.nasa.gov/universe/exoplanets/webb-discovers-methane-carbon-dioxide-in-atmosphere-of-k2-18-b/'],
+  protocole: ['Académie internationale d’astronautique, protocole de détection révisé, juin 2026', 'https://www.eurekalert.org/news-releases/1131161'],
+  fessenden: ['IEEE, première diffusion radio de voix et de musique, 1906', 'https://ethw.org/Milestones%3AFirst_Wireless_Radio_Broadcast_by_Reginald_A._Fessenden%2C_1906'],
   drake: ['Équation de Drake et estimations de 1961', 'https://en.wikipedia.org/wiki/Drake_equation'],
   aurora: ['Carroll-Nellenback et al., 2019, « The Fermi Paradox and the Aurora Effect »', 'https://arxiv.org/abs/1902.04450v2'],
   grabby: ['Hanson et al., 2021, « If Loud Aliens Explain Human Earliness »', 'https://arxiv.org/abs/2102.01522v3'],
@@ -53,6 +57,15 @@ export const ENTONNOIR = [
 export const DESTINATIONS = [
   ['Lune', 3.844e8], ['Soleil', UA], ['Neptune', 30.07 * UA], ['Proxima du Centaure', 4.24 * AL],
   ['Centre de la Voie lactée', 26000 * AL], ['Galaxie d’Andromède', 2.5e6 * AL],
+];
+// Partie « Et si on captait un signal ? » : distance en années-lumière.
+export const ETOILES_SIGNAL = [
+  { nom: 'Proxima', lieu: 'L’étoile la plus proche du Soleil', d: 4.24, depart: 'Vous vous souvenez sûrement de cette année-là.', titre: 'Une conversation reste possible', reponse: 'Un enfant né aujourd’hui saurait déjà lire quand elle arriverait.' },
+  { nom: 'Tau Ceti', lieu: 'Une étoile voisine, semblable au Soleil', d: 11.9, depart: 'À l’échelle d’une vie, c’était hier.', titre: 'Trois questions dans une vie', reponse: 'Il faudrait bien choisir la première.' },
+  { nom: 'TRAPPIST-1', lieu: 'Une petite étoile entourée de sept planètes rocheuses', d: 40.7, depart: 'Le Web n’existait pas encore.', titre: 'La réponse sera pour nos petits-enfants', reponse: 'Ceux qui posent la question ont peu de chances de l’entendre.' },
+  { nom: 'K2-18', lieu: 'Une étoile où le télescope Webb a étudié l’atmosphère d’une planète', d: 124, depart: 'Personne n’avait encore diffusé de voix à la radio. Ce signal ne peut donc pas répondre aux nôtres.', titre: 'Une correspondance entre générations', reponse: 'Il faudrait se transmettre la question sur huit ou neuf générations.' },
+  { nom: 'Centre galactique', court: 'Centre', lieu: 'Le cœur de la Voie lactée', d: 26000, depart: 'Nos ancêtres chassaient le mammouth.', titre: 'Personne ne se souviendrait de la question', reponse: 'C’est vingt-cinq fois le temps qui nous sépare de Jules César.' },
+  { nom: 'Andromède', lieu: 'La grande galaxie voisine', d: 2.5e6, depart: 'Notre espèce n’existait pas encore.', titre: 'Plus une conversation, un testament', reponse: 'Notre espèce n’a que 300 000 ans : rien ne dit qui serait là pour lire.' },
 ];
 export const V_VOYAGER = 60773 / 3.6; // m/s
 
