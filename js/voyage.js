@@ -48,37 +48,6 @@ const fils = trame(190, 9000, true, 0.0075), fond = trame(170, 8000, false, 0.01
 
 const cotes = new Path2D(COTES), graticule = new Path2D(GRATICULE);
 
-/* ---------- Éclair : un front de lumière parti de la Terre, à la vitesse et à l'échelle réelles ---------- */
-let parti = 0, kVu = 0, suivi = 0;                       // heure du départ (ms), pixels par mètre du dernier dessin
-const ecoule = () => (Date.now() - parti) / 1000;        // en secondes
-const CIBLES = { Lune: 3.844e8 / C, Soleil: UA / C };
-const blocs = Object.keys(CIBLES).map(nom => [nom, section.querySelector(`[data-nom="${nom}"] .eclair`)]);
-function compteur(t) {
-  t = Math.floor(t); const d = n => String(n).padStart(2, '0'), m = Math.floor(t / 60);
-  return m ? `${m}\u00a0min\u00a0${d(t % 60)}\u00a0s` : `${t}\u00a0s`;
-}
-function lireEclair() {
-  const t = ecoule();
-  for (const [nom, b] of blocs) {
-    const reste = CIBLES[nom] - t;
-    b.lastChild.textContent = {
-      Lune: reste > 0 ? 'En route vers la Lune' : 'Arrivé en 1,3\u00a0s. Reculez : il file vers le Soleil.',
-      Soleil: reste > 0 ? `Il touchera le Soleil dans ${compteur(reste)}` : 'Il a dépassé le Soleil après 8\u00a0min\u00a020\u00a0s',
-    }[nom];
-  }
-}
-// Redessine aussi souvent que le front avance à l'écran : à chaque image près de la Lune, quatre fois par seconde près du Soleil.
-function suivre() {
-  const q = section.getBoundingClientRect(), visible = q.bottom > 0 && !document.hidden, v = kVu * C;
-  if (visible) { lireEclair(); if (!boucle && v > 0.02 && ecoule() * v < cv.clientWidth + cv.clientHeight) dessiner(vue); }
-  suivi = visible && v > 20 && ecoule() * v < cv.clientWidth + cv.clientHeight ? requestAnimationFrame(suivre) : setTimeout(suivre, 250);
-}
-for (const [, b] of blocs) b.firstChild.addEventListener('click', () => {
-  cancelAnimationFrame(suivi); clearTimeout(suivi); parti = Date.now();
-  for (const [, x] of blocs) x.firstChild.textContent = 'Relancer';
-  suivre();
-});
-
 /* ---------- Dessin ---------- */
 let teintes;
 const lireTeintes = () => teintes = { encre: couleur('--encre'), note: couleur('--note'), nous: couleur('--nous'), fond: couleur('--fond') };
@@ -155,18 +124,6 @@ function dessiner(s) {
     const lx = X(3.844e8 * 0.8), ly = Y(3.844e8 * 0.6);
     g.fillStyle = encre; disque(lx, ly, Math.max(1.6, 1.737e6 * k)); g.globalAlpha = 1;
     legende(lx, ly, 'Lune', -26, 26, alpha(8.5, 8.9, 9.8, 10.1));
-  }
-
-  // Éclair en route
-  kVu = k;
-  if (parti) {
-    const t = ecoule(), R = t * C * k, loin = Math.hypot(w, h);
-    if (R > 2 && R < loin) {
-      g.fillStyle = g.strokeStyle = nous; g.lineWidth = 2.5;
-      g.globalAlpha = 0.16 * (1 - lisse(R, D * 0.5, loin)); disque(X(0), Y(0), R); g.globalAlpha = 1; cercle(X(0), Y(0), R);
-    }
-    const choc = (t - CIBLES.Lune) / 1.2;                // la Lune s'allume quand le front la touche
-    if (choc > 0 && choc < 1 && aLune > 0) { g.globalAlpha = aLune * (1 - choc); g.strokeStyle = nous; g.lineWidth = 3; cercle(X(3.844e8 * 0.8), Y(3.844e8 * 0.6), 4 + 22 * choc); g.globalAlpha = 1; }
   }
 
   // Soleil et planètes
@@ -257,9 +214,9 @@ function dessiner(s) {
   }
 
   // Le dessin s'efface vers le texte (fait ici plutôt qu'en CSS, trop lent sur téléphone).
-  const bord = h < 640 ? 0.44 : 0.5, v = etroit ? g.createLinearGradient(0, h * bord, 0, h * (bord + 0.1)) : g.createLinearGradient(w * 0.44, 0, w * 0.3, 0);
+  const v = etroit ? g.createLinearGradient(0, h * 0.5, 0, h * 0.6) : g.createLinearGradient(w * 0.44, 0, w * 0.3, 0);
   v.addColorStop(0, '#0000'); v.addColorStop(1, '#000');
-  g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; if (etroit) g.fillRect(0, h * bord, w, h * (1 - bord)); else g.fillRect(0, 0, w * 0.44, h);
+  g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; if (etroit) g.fillRect(0, h * 0.5, w, h * 0.5); else g.fillRect(0, 0, w * 0.44, h);
   g.globalCompositeOperation = 'source-over';
 
   largeur.textContent = distance(W); traversee.textContent = duree(W / C);
