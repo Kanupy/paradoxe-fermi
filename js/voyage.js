@@ -144,6 +144,12 @@ function dessiner(s) {
     g.globalAlpha = aSol; g.fillStyle = encre; disque(X(soleil.x), Y(soleil.y), Math.max(4.5, 6.96e8 * k)); g.globalAlpha = 1;
     legende(X(soleil.x), Y(soleil.y), 'Soleil', -34, -30, alpha(11.2, 11.5, 17.3, 17.7));
   }
+  // La Terre, trop petite pour être dessinée à l'échelle, reste repérée par un point jusqu'à ce que son orbite se confonde avec le Soleil.
+  const aTer = lisse(s, 9.7, 10.1) * lisse(UA * k, 9, 20);
+  if (aTer > 0) {
+    g.globalAlpha = aTer; g.fillStyle = nous; disque(X(0), Y(0), 4); g.globalAlpha = 1;
+    legende(X(0), Y(0), 'Terre', etroit ? 2 : 26, etroit ? -38 : -26, alpha(10.1, 10.5, 12.2, 12.5), nous);
+  }
   const aVoy = alpha(13.45, 13.75, 14.6, 15);
   if (aVoy > 0) {
     g.globalAlpha = aVoy; g.strokeStyle = nous; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(soleil.x), Y(soleil.y)); g.lineTo(X(voyager.x), Y(voyager.y)); g.stroke();
